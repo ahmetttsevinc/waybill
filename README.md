@@ -4,6 +4,8 @@ An AI booking agent for road freight. Customers send truck requests as messy ema
 
 ![Waybill](public/og.jpg)
 
+Live at [waybill.asevinc.com](https://waybill.asevinc.com). Cloudflare Pages builds and deploys every push to `main`.
+
 ## Run it
 
 Needs Node 22 or later.
@@ -18,7 +20,6 @@ npm run dev
 | `npm test` | Rules, booking safety, dispatcher actions and all 12 demo emails |
 | `npm run check:ui` | Browser walkthrough against `npm run build && npm run preview` (needs Chrome) |
 | `npm run record` | Reads the demo emails with the live model and compares (needs `ANTHROPIC_API_KEY`) |
-| `npm run deploy` | Builds and deploys to Cloudflare |
 
 ## How it works
 
