@@ -47,6 +47,19 @@ const scenarios = {
     const p = await open('/'); await p.locator('.range input').fill('24100'); await p.locator('.verdict-card h3', { hasText: 'Stopped' }).waitFor();
     await button(p, 'Time out after saving').click(); await p.getByText('2 trucks on the way, 1 ordered').waitFor({ timeout: 15000 }); await p.getByText('One truck, as ordered').waitFor({ timeout: 15000 }); return p;
   },
+  async 'a lucky retry is not shown as a good result, and a refusal is safe for both'() {
+    const p = await open('/'); const blind = p.locator('.lane').first(), safe = p.locator('.lane').last();
+    const outcome = async (lane, tone, title, steps) => {
+      await lane.locator(`.result.${tone}`, { hasText: title }).waitFor({ timeout: 15000 });
+      assert.equal(await lane.locator('.trucks img').count(), 1); assert.deepEqual(await lane.locator('li strong').allTextContents(), steps);
+    };
+    await button(p, 'Time out before saving').click();
+    await outcome(blind, 'manila', 'One truck, by luck', ['Send booking', 'Send booking']);
+    await outcome(safe, 'green', 'Checked first, then sent again', ['Look up this truck', 'Send booking', 'Look up this truck', 'Send booking']);
+    await button(p, 'Refuse: too many requests').click();
+    await outcome(blind, 'green', 'both are safe here', ['Send booking', 'Send booking', 'Send booking']);
+    await outcome(safe, 'green', 'waits as asked', ['Look up this truck', 'Send booking', 'Wait 1 second', 'Send booking']); return p;
+  },
   async 'hero unfolds, and links open the demo'() {
     const p = await open('/', { reducedMotion: 'reduce' }); await button(p, 'Unfold the truck').click(); await button(p, 'Fold it back').waitFor(); await p.getByRole('link', { name: 'Open the demo' }).first().click(); await p.waitForSelector('.copies', { timeout: 20000 }); return p;
   },
