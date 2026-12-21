@@ -54,7 +54,7 @@ export class Stage {
     const on = (t: EventTarget, n: string, f: (e: never) => void) => { t.addEventListener(n, f as EventListener, { passive: true }); this.off.push(() => t.removeEventListener(n, f as EventListener)); };
     on(window, 'pointermove', (e: PointerEvent) => {
       this.pointer.x = e.clientX / innerWidth - 0.5; this.pointer.y = e.clientY / innerHeight - 0.5;
-      if (this.dragging !== null) { this.spin += (e.clientX - this.dragging) * 0.35; this.dragging = e.clientX; }
+      if (this.dragging !== null) { this.spin -= (e.clientX - this.dragging) * 0.35; this.dragging = e.clientX; }
       this.start();
     });
     on(canvas, 'pointerdown', (e: PointerEvent) => { if (e.pointerType === 'mouse') { this.dragging = e.clientX; canvas.classList.add('dragging'); } });
