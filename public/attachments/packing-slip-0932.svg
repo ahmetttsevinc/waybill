@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" font-family="Helvetica, Arial, sans-serif" fill="#1b2540">
+<rect width="560" height="380" fill="#fff"/><rect x="1" y="1" width="558" height="378" fill="none" stroke="#c4cede" stroke-width="2"/>
+<text x="32" y="52" font-size="24" font-weight="700">Atelier Vauquelin</text><text x="32" y="76" font-size="14" fill="#55617c">Rue des Tanneurs 19, 69007 Lyon</text>
+<text x="528" y="52" font-size="18" text-anchor="end">Packing slip</text><text x="528" y="76" font-size="14" text-anchor="end" fill="#55617c">Slip AV-0932</text>
+<path d="M32 100H528M32 142H528M32 254H528" stroke="#c4cede" stroke-width="1.5"/>
+<g font-size="14" fill="#55617c"><text x="32" y="127">Item</text><text x="330" y="127">Pieces</text><text x="528" y="127" text-anchor="end">Pallets</text></g>
+<g font-size="17"><text x="32" y="174">Oak table, 180 cm</text><text x="330" y="174">24</text><text x="528" y="174" text-anchor="end">8</text><text x="32" y="210">Oak table, 140 cm</text><text x="330" y="210">16</text><text x="528" y="210" text-anchor="end">4</text></g>
+<g font-size="17"><text x="32" y="288">Pallets 12</text><text x="200" y="288">Net 6,120 kg</text><text x="528" y="288" text-anchor="end" font-weight="700">Gross 6,480 kg</text></g>
+<rect x="32" y="314" width="220" height="38" fill="none" stroke="#c42b3a" stroke-width="2"/><text x="142" y="339" font-size="16" text-anchor="middle" fill="#c42b3a" font-weight="700">Keep upright and dry</text></svg>

@@ -1,0 +1,26 @@
+/* Navy ink on the coloured copies of a paper waybill. Colour always means status:
+   pink = stopped, manila = needs a person, blue = in hand, green = booked. */
+:root {
+  --ink: #18205a; --ink-2: #4a5183; --line: #d5daea; --paper: #fff; --desk: #f2f4fa;
+  --pink: #f7b0c0; --manila: #f8dc84; --blue: #a9caf8; --green: #9bdab4; --cobalt: #2b4fe0; --grey: #dfe3ef;
+  --font: 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font); color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; } body { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+h1, h2, h3 { line-height: 1.1; font-weight: 750; text-wrap: balance; }
+a { color: inherit; } button, input, select { font: inherit; color: inherit; } button { cursor: pointer; } img, svg { display: block; }
+.icon { flex: none; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 116%; font-size: 21px; letter-spacing: -.01em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 24px; border: 2px solid var(--ink); border-radius: 6px; font-weight: 650; text-decoration: none; background: transparent; transition: background .15s, color .15s; }
+.btn.small { min-height: 42px; padding: 0 17px; }
+.btn.ink { background: var(--ink); color: #fff; } .btn.ink:hover:not(:disabled) { background: #2a3480; }
+.btn.line:hover:not(:disabled) { background: rgb(255 255 255 / .55); }
+.btn.paper { background: #fff; border-color: #fff; color: var(--ink); } .btn.paper:hover { background: var(--pink); border-color: var(--pink); }
+.btn:disabled { opacity: .5; cursor: default; }
+.dot { flex: none; display: grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; background: var(--grey); }
+.pink { --tone: var(--pink); } .manila { --tone: var(--manila); } .blue { --tone: var(--blue); } .green { --tone: var(--green); } .grey { --tone: var(--grey); }
+.dot.pink, .dot.manila, .dot.blue, .dot.green, .dot.grey { background: var(--tone); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
